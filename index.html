@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b5e">
+  <title>Absensi Personil PPPK | Pusdiklatpassus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="mark">✓</div><div><span class="eyebrow">Pusdiklatpassus</span><strong>PERSONIL PPPK</strong></div></div>
+    <button class="secondary topbtn" id="adminToggle" type="button">Admin</button>
+  </header>
+
+  <section class="public" id="publicPage">
+    <div class="hero">
+      <div class="eyebrow">Pelaporan kekuatan apel</div>
+      <h1>Absensi Personil PPPK</h1>
+      <p>Laporkan apabila tidak dapat mengikuti apel hari ini.</p>
+      <div class="meta"><span id="todayLabel">📅 Memuat tanggal…</span><span>👥 49 personil</span><span>🕗 Batas 20.00 WIB</span></div>
+    </div>
+    <div class="panel">
+      <div class="notice"><b>Hanya isi jika tidak hadir apel.</b><br>Personil yang tidak mengirim keterangan sampai pukul 20.00 WIB otomatis direkap HADIR. Sebelum batas waktu, yang belum mengisi tetap berstatus BELUM MELAPOR.</div>
+      <form id="absenceForm">
+        <div class="field"><label for="personName">Nama personil *</label><select id="personName" required><option value="">Memuat daftar personil…</option></select></div>
+        <div class="field"><label>Keterangan tidak hadir *</label><div class="choices" id="reasonChoices">
+          <button class="choice active" type="button" data-value="Cuti">Cuti</button>
+          <button class="choice" type="button" data-value="Sakit">Sakit</button>
+          <button class="choice" type="button" data-value="Duk Dik/Lat">Duk Dik/Lat</button>
+          <button class="choice" type="button" data-value="Pelayanan">Pelayanan</button>
+        </div></div>
+        <div class="field"><label for="detail">Keterangan tambahan <span style="font-weight:400;color:#778">(opsional)</span></label><textarea id="detail" maxlength="180" placeholder="Contoh: Cuti tahunan, sakit pemulihan, dinas luar…"></textarea></div>
+        <div class="msg" id="publicMsg" role="status"></div>
+        <button class="primary" id="submitBtn" type="submit">Kirim keterangan tidak hadir</button>
+        <p class="hint" style="text-align:center;margin-top:12px">Tanpa login/PIN. Mohon hanya mengisi atas nama sendiri. Setelah pukul 20.00 WIB, perubahan hanya dapat dilakukan admin.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="admin" id="adminPage">
+    <div class="hero">
+      <div class="eyebrow">Panel pengelola</div><h1>Dashboard Admin</h1>
+      <p>Rekap kekuatan apel dan buat laporan siap kirim ke grup WhatsApp.</p>
+    </div>
+    <div class="panel">
+      <div id="loginBox">
+        <h3 style="margin:0 0 14px">Login Admin</h3>
+        <form id="loginForm">
+          <div class="field"><label for="adminEmail">Email admin</label><input id="adminEmail" type="email" autocomplete="username" required></div>
+          <div class="field"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" required></div>
+          <div class="msg" id="loginMsg"></div><button class="primary" id="loginBtn" type="submit">Masuk sebagai admin</button>
+        </form>
+      </div>
+      <div id="dashboard" class="hidden">
+        <div class="row"><div><b id="adminDate">Rekap hari ini</b><div class="hint">Zona waktu Asia/Jakarta · Admin terverifikasi</div></div><button class="secondary" id="logoutBtn" type="button">Keluar</button></div>
+        <div class="field"><label for="reportDate">Tanggal rekap</label><input type="date" id="reportDate"></div>
+        <div class="stats">
+          <div class="stat"><small>Jumlah</small><b>49</b></div>
+          <div class="stat"><small>Kurang</small><b id="statAbsent">0</b></div>
+          <div class="stat"><small id="presentLabel">Belum hadir final</small><b id="statPresent">—</b></div>
+        </div>
+        <div class="notice" id="cutoffNote">Sebelum pukul 20.00 WIB, personil yang belum melapor belum boleh dihitung hadir.</div>
+        <div class="row"><b style="font-size:14px">Keterangan tidak hadir</b><button class="secondary" id="refreshBtn" type="button">Muat ulang</button></div>
+        <div class="list" id="absenceList"></div>
+        <div class="row" style="margin-top:22px"><b style="font-size:14px">Teks laporan WhatsApp</b><button class="secondary" id="copyBtn" type="button">Salin teks</button></div>
+        <div class="report" id="waReport"></div>
+        <p class="hint">Pengiriman publik tanpa PIN tidak dapat memastikan identitas pengirim. Admin dapat memeriksa dan mengoreksi data melalui dashboard/database. Perubahan manual langsung pada database tidak tercatat sebagai riwayat audit pada versi ini.</p>
+      </div>
+    </div>
+  </section>
+  <div class="foot">Absensi Personil PPPK · Pusdiklatpassus</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
