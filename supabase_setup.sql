@@ -134,7 +134,7 @@ declare
   v_today date := (now() at time zone 'Asia/Jakarta')::date;
   v_clock time := (now() at time zone 'Asia/Jakarta')::time;
 begin
-  if p_status not in ('Cuti','Sakit','Duk Dik/Lat','Pelayanan') then
+  if p_status not in ('Cuti','Sakit','Duk Dik/Lat','Pelayanan','Piket','Dinas Dalam') then
     raise exception 'Pilihan keterangan tidak valid.';
   end if;
 
